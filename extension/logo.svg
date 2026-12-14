@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<style>
+.bird{animation:hop 1.8s ease-in-out infinite}
+.gem{animation:shine 1.8s ease-in-out infinite;transform-origin:104px 58px}
+@keyframes hop{50%{transform:translateY(-6px)}}
+@keyframes shine{50%{transform:scale(1.25) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.bird,.gem{animation:none}}
+</style>
+<rect width="128" height="128" rx="30" fill="#5b3fd9"/>
+<g class="bird">
+<path d="M14 108 L40 74 L54 90 Z" fill="#35d6c3"/>
+<ellipse cx="58" cy="76" rx="28" ry="24" fill="#121735"/>
+<circle cx="74" cy="50" r="19" fill="#121735"/>
+<ellipse cx="68" cy="84" rx="16" ry="13" fill="#fff"/>
+<path d="M36 68 Q58 58 68 76 Q52 88 36 68Z" fill="#35d6c3"/>
+<circle cx="79" cy="46" r="4.5" fill="#fff"/>
+<path d="M90 48 L108 57 L89 61 Z" fill="#ffb627"/>
+<path class="gem" d="M97 46 L118 58 L97 70 Z" fill="#ffe45c" stroke="#ffe45c" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<path d="M30 113 H98" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg>
