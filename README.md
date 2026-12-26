@@ -187,7 +187,7 @@ If you find a bug or have an idea to improve Magpie, feel free to open an issue 
 
 ## 📄 License
 
-Add your chosen open-source license before publishing or accepting contributions. Until a license is included in this repository, all rights remain with the copyright holder and reuse is not automatically permitted.
+Magpie is open-source software licensed under the [MIT License](LICENSE).
 
 ---
 
