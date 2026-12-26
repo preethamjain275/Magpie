@@ -105,7 +105,16 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             self.reply(400, {"error": str(e)[:250]})
 
-if __name__ == "__main__":
+def make_server(port=PORT):
     SAVE_DIR.mkdir(exist_ok=True)
+    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+def start_server(port=PORT):
+    """Start the HTTP helper in a daemon thread; return the server."""
+    server = make_server(port)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+if __name__ == "__main__":
     print(f"Magpie helper running. Saving to {SAVE_DIR}. Keep this window open.")
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    make_server().serve_forever()

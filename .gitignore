@@ -1,0 +1,5 @@
+helper/.venv/
+helper/com.magpie.helper.json
+helper/magpie-host.log
+__pycache__/
+*.pyc

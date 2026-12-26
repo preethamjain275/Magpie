@@ -32,6 +32,7 @@ A lightweight Chrome extension with a local Python helper for saving video and a
 - **Download history** — keep track of recent downloads.
 - **Light and dark themes** — choose the appearance you prefer.
 - **Local helper** — a small Python service handles media processing using `yt-dlp`.
+- **Auto-start helper** — after a one-time setup, Chrome launches the helper automatically. No command window needs to stay open.
 
 ## 🌐 Supported platforms
 
@@ -59,11 +60,10 @@ Support depends on the platform, media type, access permissions and changes made
 If Git is installed, open a terminal and run:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/preethamjain275/Magpie.git
+cd Magpie
 ```
 
-Replace the URL with the actual URL of your repository.
 
 ## ⚙️ Installation and setup
 
@@ -84,12 +84,20 @@ winget install DenoLand.Deno
 
 If these tools are already installed, you do not need to install them again. Open a new terminal after installation so the updated PATH is available.
 
-### 2. Start the local helper
+### 2. One-time helper setup (auto-start)
 
-1. Open the extracted Magpie project folder.
-2. Open the `helper` folder.
-3. Double-click `start.bat`.
-4. Keep the helper window running while you use Magpie.
+Magpie uses Chrome Native Messaging: after this one-time setup, Chrome
+starts the helper automatically whenever Magpie needs it. You do **not**
+need to keep a command window open.
+
+**Windows:** open the `helper` folder and double-click `install.bat` once.
+It creates the Python environment, installs `yt-dlp`, and registers the
+helper with Chrome for your user account. To undo it, run
+`helper/uninstall.bat`.
+
+**macOS / Linux:** run `helper/install.sh` once in a terminal.
+
+If Chrome was already open during setup, restart Chrome once.
 
 ### 3. Load the extension in Chrome
 
@@ -100,16 +108,24 @@ If these tools are already installed, you do not need to install them again. Ope
 5. Select the project's **`extension` folder** (not the project root).
 6. Magpie should now appear in your Chrome extensions list.
 
+The extension ID is pinned in `extension/manifest.json` (`key` field) to
+`heffdgmdkkgclkdlijfafolegpcmcjoa`, so the helper registration keeps
+working when you reload or move the project folder (re-run the installer
+after moving it, so the registered path stays correct).
+
 ### 4. Start downloading
 
-1. Open Magpie from the Chrome toolbar. If it is hidden, use the puzzle-piece menu to pin it.
-2. Paste the URL of a supported video or post.
-3. Preview the available media.
-4. Choose a video quality or the audio/MP3 option.
-5. Start the download.
-6. Find the saved file in your laptop's **Downloads** folder.
+1. Open YouTube, Instagram, Facebook or LinkedIn.
+2. Open Magpie from the Chrome toolbar. If it is hidden, use the puzzle-piece menu to pin it.
+3. Paste the URL of a supported video or post, or use the current-tab button.
+4. Preview the available media.
+5. Choose a video quality or the audio/MP3 option.
+6. Start the download. The helper starts by itself in the background.
+7. Find the saved file in your laptop's **Downloads** folder.
 
-> **Tip:** Keep `start.bat` running. If the helper is closed, the extension may not be able to process download requests.
+> **Manual fallback:** if auto-start does not work on your machine, you can
+> still run `helper/start.bat` (Windows) or `helper/start.sh`
+> (macOS/Linux) and keep that window open while using Magpie.
 
 ## 🔄 Updating Magpie
 
@@ -121,7 +137,7 @@ If you are using **Load unpacked**, changes to the extension files do not requir
 4. Click the **Reload** icon on the Magpie extension.
 5. Close and reopen the extension popup.
 
-If you change the Python helper, stop its running window and start it again using `helper/start.bat`.
+If you change the Python helper, restart Chrome (or reload the extension) so Chrome relaunches the helper with the new code. Re-run `helper/install.bat` if you moved the project folder.
 
 ## 🧩 Project structure
 
@@ -129,7 +145,11 @@ If you change the Python helper, stop its running window and start it again usin
 magpie/
 ├── extension/          # Chrome extension (Manifest V3)
 ├── helper/             # Local Python helper
-│   └── start.bat       # Starts the helper on Windows
+│   ├── install.bat     # One-time auto-start setup (Windows)
+│   ├── install.sh      # One-time auto-start setup (macOS/Linux)
+│   ├── native_host.py  # Chrome launches this automatically
+│   ├── server.py       # Local download service (yt-dlp)
+│   └── start.bat       # Manual fallback starter (Windows)
 ├── assets/
 │   ├── magpie-logo.svg # Animated vector logo
 │   └── magpie-logo.gif # Animated logo for this README
@@ -142,7 +162,7 @@ The exact files in your downloaded project may vary by version.
 
 | Problem | What to try |
 |---|---|
-| Magpie cannot connect to the helper | Check that the helper window is still running. |
+| Magpie cannot connect to the helper | Run `helper/install.bat` once (Windows) or `helper/install.sh` (macOS/Linux), restart Chrome, and reload Magpie at `chrome://extensions`. Check the extension ID is `heffdgmdkkgclkdlijfafolegpcmcjoa`. As a fallback, run `helper/start.bat` and keep it open. |
 | A download does not start | Check the URL, network connection and whether the post is accessible. |
 | YouTube extraction fails | Confirm that Deno is installed and available in PATH; then restart the helper. |
 | A private post cannot be downloaded | Some login-restricted content may require cookies; follow the project's documented cookie instructions and only use accounts/content you are authorized to access. |

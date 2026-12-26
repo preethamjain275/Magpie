@@ -2,16 +2,32 @@ const API = 'http://127.0.0.1:8765';
 const $ = id => document.getElementById(id);
 let checkedUrl = '';
 
+async function wakeHelper() {
+  try {
+    await chrome.runtime.sendMessage({ type: 'magpie-wake-helper' });
+  } catch (e) { /* background may already have the host connected */ }
+}
+
 async function call(path, body) {
   let res;
-  try {
-    res = await fetch(API + path, {
-      method: body ? 'POST' : 'GET',
-      headers: { 'X-ClipSave': '1', 'Content-Type': 'application/json' },
-      body: body && JSON.stringify(body)
-    });
-  } catch {
-    throw new Error('Helper is not running. Start it with start.bat or start.sh.');
+  let lastError;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      res = await fetch(API + path, {
+        method: body ? 'POST' : 'GET',
+        headers: { 'X-ClipSave': '1', 'Content-Type': 'application/json' },
+        body: body && JSON.stringify(body)
+      });
+      lastError = null;
+      break;
+    } catch (e) {
+      lastError = e;
+      await wakeHelper();
+      await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
+    }
+  }
+  if (lastError) {
+    throw new Error('Magpie helper is not set up yet. Run helper/install.bat once (Windows) or helper/install.sh (macOS/Linux), restart Chrome, then try again. Manual fallback: helper/start.bat.');
   }
   const data = await res.json();
   if (!res.ok) throw new Error(data.error);
