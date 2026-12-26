@@ -6,6 +6,7 @@ ping messages. No console window is needed; stdout is reserved for
 the native messaging protocol, so all logging goes to a file.
 """
 import json
+import os
 import struct
 import sys
 import threading
@@ -67,10 +68,34 @@ def send_message(stream, message):
     stream.flush()
 
 
+def _set_binary_mode(stream):
+    if os.name == "nt":
+        try:
+            import msvcrt
+            msvcrt.setmode(stream.fileno(), os.O_BINARY)
+        except Exception:
+            pass
+
+
 def main():
+    # Under pythonw.exe without a console/stderr pipe, sys.stderr is None.
+    # Redirect stderr and isolate stdout so libraries cannot crash or corrupt
+    # Chrome's length-prefixed native messaging pipe.
+    devnull = open(os.devnull, "w", encoding="utf-8")
+    if sys.stderr is None:
+        sys.stderr = devnull
+    orig_stdin = sys.stdin
+    orig_stdout = sys.stdout
+    if orig_stdin is None or orig_stdout is None:
+        log("Native host stdin/stdout unavailable; exiting.")
+        return
+    stdin = orig_stdin.buffer
+    stdout = orig_stdout.buffer
+    _set_binary_mode(stdin)
+    _set_binary_mode(stdout)
+    sys.stdout = devnull
+
     ensure_server()
-    stdin = sys.stdin.buffer
-    stdout = sys.stdout.buffer
     while True:
         try:
             message = read_message(stdin)
@@ -79,11 +104,14 @@ def main():
             break
         if message is None:
             break  # Chrome closed the port.
-        if isinstance(message, dict) and message.get("type") == "ping":
-            ok = ensure_server()
-            send_message(stdout, {"ok": ok, "port": 8765})
-        else:
-            send_message(stdout, {"ok": False, "error": "Unknown message"})
+        try:
+            if isinstance(message, dict) and message.get("type") == "ping":
+                ok = ensure_server()
+                send_message(stdout, {"ok": ok, "port": 8765})
+            else:
+                send_message(stdout, {"ok": False, "error": "Unknown message"})
+        except (BrokenPipeError, OSError):
+            break
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ function connect() {
   }
   port.onMessage.addListener(() => { retryDelay = 1000; });
   port.onDisconnect.addListener(() => {
+    void chrome.runtime.lastError;
     port = null;
     scheduleReconnect();
   });

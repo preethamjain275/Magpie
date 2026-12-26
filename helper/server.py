@@ -1,5 +1,5 @@
 """Magpie helper: runs on your laptop only and does the downloading with yt-dlp."""
-import json, os, threading, uuid
+import ipaddress, json, os, sys, threading, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
@@ -7,7 +7,6 @@ import yt_dlp
 
 PORT = 8765
 SAVE_DIR = Path.home() / "Downloads"
-SITES = ("youtube.com", "youtu.be", "instagram.com", "facebook.com", "fb.watch", "linkedin.com")
 JOBS = {}
 
 def options(**extra):
@@ -19,17 +18,31 @@ def options(**extra):
     return opts
 
 def check_url(url):
+    url = (url or "").strip()
     p = urlparse(url)
     host = (p.hostname or "").lower()
-    if p.scheme not in ("http", "https") or not any(host == s or host.endswith("." + s) for s in SITES):
-        raise ValueError("Use a YouTube, Instagram, Facebook or LinkedIn link.")
+    if p.scheme not in ("http", "https") or not host:
+        raise ValueError("Paste a valid http or https link.")
+    if host == "localhost" or host.endswith(".local"):
+        raise ValueError("Local network links are not supported.")
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        ip = None
+    if ip is not None and not ip.is_global:
+        raise ValueError("Private or local network links are not supported.")
     return url
 
 def get_info(url):
     with yt_dlp.YoutubeDL(options()) as y:
         info = y.extract_info(url, download=False)
+    if not info:
+        raise ValueError("Could not read media details from this link.")
     if info.get("entries"):
-        info = list(info["entries"])[0]
+        entries = [e for e in info["entries"] if e]
+        if not entries:
+            raise ValueError("No downloadable video or audio found at this link.")
+        info = entries[0]
     sizes = {min(f["width"], f["height"]) for f in info.get("formats", [])
              if f.get("width") and f.get("height") and f.get("vcodec") != "none"}
     return {"title": info.get("title") or "Untitled",
@@ -64,6 +77,14 @@ def download(job, url, quality):
         job.update(done=True, error=True, message=str(e)[:250])
 
 class Handler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        # pythonw.exe has sys.stderr = None; writing to it crashes requests with empty responses.
+        if sys.stderr is not None:
+            try:
+                super().log_message(format, *args)
+            except Exception:
+                pass
+
     def allowed(self):
         # Blocks ordinary websites from using this helper.
         origin = self.headers.get("Origin")
@@ -105,9 +126,13 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             self.reply(400, {"error": str(e)[:250]})
 
+class LocalHTTPServer(ThreadingHTTPServer):
+    # On Windows, SO_REUSEADDR allows multiple processes to bind the same port.
+    allow_reuse_address = os.name != "nt"
+
 def make_server(port=PORT):
     SAVE_DIR.mkdir(exist_ok=True)
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return LocalHTTPServer(("127.0.0.1", port), Handler)
 
 def start_server(port=PORT):
     """Start the HTTP helper in a daemon thread; return the server."""
