@@ -1,21 +1,24 @@
 <div align="center">
 
-<img src="assets/magpie-logo.gif" alt="Magpie animated bird logo" width="150">
+<img src="assets/magpie-showcase.png" alt="Magpie — Spot it. Save it. Keep it." width="100%">
+
+<br><br>
+
+<img src="extension/logo.svg" alt="Magpie logo" width="68">
 
 # Magpie
 
 ### Spot it. Save it. Keep it.
 
-A lightweight Chrome extension with a local Python helper for saving video and audio from supported social-media links to your laptop.
+**A sleek Chrome extension with an auto-starting Python helper for saving video and audio from any public social media link — straight to your Downloads folder with zero command windows.**
 
 <p>
-  <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white" alt="Chrome Manifest V3">
-  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Powered%20by-yt--dlp-222222" alt="yt-dlp">
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-informational" alt="Platform">
+  <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-5b3fd9?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Manifest V3">
+  <img src="https://img.shields.io/badge/Python-3.12%2B-3655e8?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+">
+  <img src="https://img.shields.io/badge/Powered%20by-yt--dlp-0d9488?style=for-the-badge" alt="yt-dlp">
+  <img src="https://img.shields.io/badge/Sites-1%2C700%2B-121735?style=for-the-badge" alt="1,700+ Sites">
+  <img src="https://img.shields.io/badge/Auto--Start-Native%20Messaging-22c993?style=for-the-badge" alt="Auto-Start Helper">
 </p>
-
-**Magpie** brings a simple link-based download workflow to your browser. Paste a supported post or video URL, preview available media, choose a format or quality, and save it locally.
 
 **Designed and developed by [Preetham Jain M](https://github.com/preethamjain275)**
 
@@ -23,58 +26,60 @@ A lightweight Chrome extension with a local Python helper for saving video and a
 
 ---
 
-## ✨ Features
+## ✨ Inside Magpie
 
-- **Link-based workflow** — paste a supported media URL into the extension.
-- **Video and audio options** — choose an available video quality or extract audio as MP3.
-- **Preview before downloading** — inspect the media details before saving.
-- **Local downloads** — files are saved to your laptop's Downloads folder.
-- **Download history** — keep track of recent downloads.
-- **Light and dark themes** — choose the appearance you prefer.
-- **Local helper** — a small Python service handles media processing using `yt-dlp`.
-- **Auto-start helper** — after a one-time setup, Chrome launches the helper automatically. No command window needs to stay open.
+<p align="center">
+  <img src="assets/magpie-features.png" alt="Magpie UI preview and quality selector" width="100%">
+</p>
 
-## 🌐 Supported platforms
+- **Automatic background helper** — no `start.bat` or CMD window to keep open. After a **one-time** native messaging setup, Chrome automatically launches the helper silently whenever Chrome starts.
+- **Works across 1,700+ public sites** — no longer limited to just 4 platforms. Paste links from YouTube, Instagram, Facebook, LinkedIn, X/Twitter, TikTok, Reddit, Threads, Pinterest, Vimeo, Dailymotion, Twitch, SoundCloud, Telegram, and more (powered by `yt-dlp`).
+- **Live progress percentage (`X% / 100%`)** — track every download in real time with an animated progress bar, elapsed timer, and quality badge. The **`100% / 100%` completion card stays visible** after saving so you always know it finished.
+- **Flexible quality & audio formats** — pick **Best quality**, choose resolutions like `1080p`, `720p`, `540p`, `360p`, or extract **original audio / MP3** via FFmpeg.
+- **Refined Light & Dark themes** — modern card-based popup with **Paste** and **Clear** buttons, **Enter-to-check** shortcut, compact **Use this page** button, and saved theme preference.
+- **Upgraded History** — shows a live download count badge, quality chips, timestamps, **click-to-reload** on saved links, and a **Clear history** button.
+- **Safe by design** — runs strictly on `127.0.0.1` on your laptop, validates extension origins, and blocks `localhost` and private/local network URLs.
 
-The project is designed to work with links from:
+---
 
-- YouTube
-- Instagram
-- Facebook
-- LinkedIn
+## 🌐 Supported Platforms
 
-Support depends on the platform, media type, access permissions and changes made by the platform. Private or login-restricted posts may require browser cookies and may not work in every situation. Photo-only posts are not supported by the current version.
+Magpie supports **any public video or audio URL** handled by `yt-dlp`, including:
+
+| Category | Examples |
+|---|---|
+| **Social & Reels** | Instagram, Facebook (`fb.watch`), LinkedIn (`lnkd.in`), Threads, TikTok, X / Twitter, Reddit, Pinterest (`pin.it`) |
+| **Video** | YouTube (`youtu.be`), Vimeo, Dailymotion, Twitch, Rumble |
+| **Audio & Messaging** | SoundCloud, Telegram (`t.me`), and 1,700+ other extractors |
+
+> Availability depends on each platform, media type, and access permissions. Private or login-restricted posts may require authorized browser cookies (`COOKIES_BROWSER`), and photo-only posts are not supported.
+
+---
 
 ## 📥 Download Magpie
 
-### Option 1 — Download from GitHub
+### Option 1 — Download ZIP from GitHub
 
 1. Open this repository's GitHub page.
-2. Click the green **Code** button.
-3. Select **Download ZIP**.
-4. Extract the ZIP file to a folder on your laptop.
-5. Keep the extracted folder somewhere convenient. Do not move or delete it while using the unpacked extension.
+2. Click the green **Code** button → **Download ZIP**.
+3. Extract the ZIP to a permanent folder (do not move or delete it while using the unpacked extension).
 
 ### Option 2 — Clone with Git
-
-If Git is installed, open a terminal and run:
 
 ```bash
 git clone https://github.com/preethamjain275/Magpie.git
 cd Magpie
 ```
 
+---
 
-## ⚙️ Installation and setup
+## ⚙️ Quick Setup
 
-Magpie uses two parts:
+Magpie has two parts:
+1. **Chrome extension** (`extension/`) — the popup interface in your toolbar.
+2. **Local Python helper** (`helper/`) — silently started and managed by Chrome via Native Messaging.
 
-1. The **Chrome extension** — the browser interface.
-2. The **Python helper** — the local service that processes download requests.
-
-### 1. Install the required tools (Windows)
-
-Open PowerShell and run:
+### 1. Install prerequisites (Windows)
 
 ```powershell
 winget install Python.Python.3.12
@@ -82,107 +87,97 @@ winget install Gyan.FFmpeg
 winget install DenoLand.Deno
 ```
 
-If these tools are already installed, you do not need to install them again. Open a new terminal after installation so the updated PATH is available.
+Skip any tool that is already installed. Open a new terminal afterward so `PATH` refreshes.
 
-### 2. One-time helper setup (auto-start)
+### 2. One-time auto-start registration
 
-Magpie uses Chrome Native Messaging: after this one-time setup, Chrome
-starts the helper automatically whenever Magpie needs it. You do **not**
-need to keep a command window open.
+Once registered, **you never need to manually open CMD or run `start.bat`** — Chrome starts the helper automatically in the background every time you open Chrome or use Magpie.
 
-**Windows:** open the `helper` folder and double-click `install.bat` once.
-It creates the Python environment, installs `yt-dlp`, and registers the
-helper with Chrome for your user account. To undo it, run
-`helper/uninstall.bat`.
-
-**macOS / Linux:** run `helper/install.sh` once in a terminal.
+- **Windows:** open `helper/` and double-click **`install.bat`** once. It sets up `.venv`, installs `yt-dlp`, and registers the Chrome Native Messaging host. To undo it later, run `helper/uninstall.bat`.
+- **macOS / Linux:** run `helper/install.sh` once in a terminal.
 
 If Chrome was already open during setup, restart Chrome once.
 
 ### 3. Load the extension in Chrome
 
-1. Open Google Chrome.
-2. Enter `chrome://extensions` in the address bar.
-3. Turn on **Developer mode**.
-4. Click **Load unpacked**.
-5. Select the project's **`extension` folder** (not the project root).
-6. Magpie should now appear in your Chrome extensions list.
+1. Open `chrome://extensions` in Google Chrome.
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the **`extension` folder** (not the project root).
+4. Pin **Magpie** to your toolbar from the puzzle-piece menu.
 
-The extension ID is pinned in `extension/manifest.json` (`key` field) to
-`heffdgmdkkgclkdlijfafolegpcmcjoa`, so the helper registration keeps
-working when you reload or move the project folder (re-run the installer
-after moving it, so the registered path stays correct).
+The extension ID is pinned in `extension/manifest.json` (`key` field) to `heffdgmdkkgclkdlijfafolegpcmcjoa`, so native messaging stays connected across reloads. Re-run `install.bat` / `install.sh` only if you move the project folder.
 
-### 4. Start downloading
+### 4. Start saving
 
-1. Open YouTube, Instagram, Facebook or LinkedIn.
-2. Open Magpie from the Chrome toolbar. If it is hidden, use the puzzle-piece menu to pin it.
-3. Paste the URL of a supported video or post, or use the current-tab button.
-4. Preview the available media.
-5. Choose a video quality or the audio/MP3 option.
-6. Start the download. The helper starts by itself in the background.
-7. Find the saved file in your laptop's **Downloads** folder.
+1. Open Magpie from the Chrome toolbar.
+2. Paste any public video or social link (or click **Paste** / **Use this page**), then click **Check link** (or press **Enter**).
+3. Preview the thumbnail, title, and caption.
+4. Pick a video quality or **Audio / MP3**.
+5. Click **Download** and watch the live **`X% / 100%`** progress bar.
+6. The completed **`100% / 100%`** card stays visible when saved — find your file in your laptop's **Downloads** folder.
 
-> **Manual fallback:** if auto-start does not work on your machine, you can
-> still run `helper/start.bat` (Windows) or `helper/start.sh`
-> (macOS/Linux) and keep that window open while using Magpie.
+> **Manual fallback:** if Chrome Native Messaging is disabled by policy on your machine, you can still run `helper/start.bat` (Windows) or `helper/start.sh` (macOS/Linux).
+
+---
 
 ## 🔄 Updating Magpie
 
-If you are using **Load unpacked**, changes to the extension files do not require a fresh installation:
+1. Replace the updated files in `extension/` and/or `helper/`.
+2. Open `chrome://extensions` and click **Reload (↻)** on **Magpie**.
+3. Reloading Magpie automatically restarts the background helper with the new code.
+4. Only re-run `helper/install.bat` (or `install.sh`) if you moved the project folder.
 
-1. Back up any files you have customized.
-2. Replace the old `extension` folder contents with the updated files.
-3. Open `chrome://extensions`.
-4. Click the **Reload** icon on the Magpie extension.
-5. Close and reopen the extension popup.
+---
 
-If you change the Python helper, restart Chrome (or reload the extension) so Chrome relaunches the helper with the new code. Re-run `helper/install.bat` if you moved the project folder.
-
-## 🧩 Project structure
+## 🧩 Project Structure
 
 ```text
-magpie/
-├── extension/          # Chrome extension (Manifest V3)
-├── helper/             # Local Python helper
-│   ├── install.bat     # One-time auto-start setup (Windows)
-│   ├── install.sh      # One-time auto-start setup (macOS/Linux)
-│   ├── native_host.py  # Chrome launches this automatically
-│   ├── server.py       # Local download service (yt-dlp)
-│   └── start.bat       # Manual fallback starter (Windows)
+Magpie/
 ├── assets/
-│   ├── magpie-logo.svg # Animated vector logo
-│   └── magpie-logo.gif # Animated logo for this README
+│   ├── magpie-showcase.png   # Hero showcase banner
+│   └── magpie-features.png   # Feature & UI highlights graphic
+├── extension/                # Chrome extension (Manifest V3)
+│   ├── background.js         # Native messaging auto-start & reconnect
+│   ├── manifest.json         # Pinned extension ID & permissions
+│   ├── popup.html            # Premium light/dark UI & progress card
+│   ├── popup.js              # Link check, live % tracking & history
+│   ├── logo.svg              # Animated vector logo
+│   └── icon*.png             # Toolbar icons
+├── helper/                   # Local background service (yt-dlp)
+│   ├── install.bat           # One-time auto-start setup (Windows)
+│   ├── install.sh            # One-time auto-start setup (macOS/Linux)
+│   ├── uninstall.bat         # Remove auto-start registration
+│   ├── magpie-host.bat       # Windowless launcher (pythonw.exe)
+│   ├── magpie-host.sh        # Launcher (macOS/Linux)
+│   ├── native_host.py        # Chrome Native Messaging bridge
+│   ├── server.py             # Local HTTP API (127.0.0.1:8765)
+│   ├── start.bat             # Manual fallback starter (Windows)
+│   └── start.sh              # Manual fallback starter (macOS/Linux)
 └── README.md
 ```
 
-The exact files in your downloaded project may vary by version.
+---
 
 ## 🛠️ Troubleshooting
 
 | Problem | What to try |
 |---|---|
-| Magpie cannot connect to the helper | Run `helper/install.bat` once (Windows) or `helper/install.sh` (macOS/Linux), restart Chrome, and reload Magpie at `chrome://extensions`. Check the extension ID is `heffdgmdkkgclkdlijfafolegpcmcjoa`. As a fallback, run `helper/start.bat` and keep it open. |
-| A download does not start | Check the URL, network connection and whether the post is accessible. |
-| YouTube extraction fails | Confirm that Deno is installed and available in PATH; then restart the helper. |
-| A private post cannot be downloaded | Some login-restricted content may require cookies; follow the project's documented cookie instructions and only use accounts/content you are authorized to access. |
-| Chrome does not show your code changes | Reload Magpie at `chrome://extensions`, then reopen its popup. |
+| Magpie says helper is not set up | Run `helper/install.bat` once (Windows) or `helper/install.sh` (macOS/Linux), restart Chrome, and reload Magpie at `chrome://extensions`. As a fallback, run `helper/start.bat`. |
+| `getaddrinfo failed` error | Check your laptop's internet/DNS connection and click **Check link** again. |
+| YouTube extraction fails | Confirm **Deno** is installed and on `PATH`, then reload Magpie so the helper restarts. |
+| Private or login-gated post fails | Some platforms require cookies for private posts; configure `COOKIES_BROWSER` only for accounts you are authorized to access. |
+| UI changes don't appear | Click **Reload (↻)** on Magpie at `chrome://extensions`, then reopen the popup. |
 
-## 🔐 Privacy, permissions and responsible use
+---
 
-- The helper runs locally on your laptop.
-- Only use Magpie for content you created, content you have permission to save, or content that is openly licensed for downloading.
-- Respect copyright, privacy, platform terms and applicable laws.
-- Do not use it to bypass access controls, download private content without permission, or redistribute someone else's work.
-- Review the source code before running it, especially the local helper and any cookie-related options.
+## 🔐 Privacy & Responsible Use
 
-Platform terms may restrict downloading, and availability can change without notice. This project is provided as-is; successful downloads are not guaranteed for every link.
+- The helper runs **100% locally** on your laptop (`127.0.0.1:8765`).
+- Only download content you created, have permission to save, or that is openly licensed for downloading.
+- Respect copyright, privacy, platform terms, and applicable laws.
+- Local and private network URLs (`localhost`, `127.0.0.1`, `192.168.*`, `10.*`, etc.) are blocked automatically.
 
-## 🧑‍💻 Development
-
-You can open the extracted project folder in your preferred code editor, including Google Antigravity or Visual Studio Code.
-
-For extension UI changes, edit the files inside `extension/`, then reload the extension in Chrome. For helper changes, restart the local helper.
+---
 
 ## 👨‍💻 Developer Credit
 
