@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Magpie",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Paste a YouTube, Instagram, Facebook or LinkedIn link and save the video or audio.",
   "action": {
     "default_popup": "popup.html",
@@ -13,7 +13,8 @@
   },
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "nativeMessaging"
   ],
   "host_permissions": [
     "http://127.0.0.1:8765/*"
@@ -22,5 +23,9 @@
     "16": "icon16.png",
     "48": "icon48.png",
     "128": "icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0Rkau5bYQ34IEDOWPAJ9kZxQp83jg+fmQPyMHt5IdRguzGkstRjO3nphBQoCl5p+8ZsbgVWL84ev78f+2wXzy8/4AlBNNAF/jbku7RN8rg75fqV/lC7z7DOsnL285nGhZcC7IGeggqmhS9+SBqEtP9SmJJtNv5oBIHXtgevIaENRisrimx7kGzLfSyQtji456IsX+f6XljnR/NtWj0TvVLLNKe9CRBBOCMggMTPpL6hn/cdlt9Em9cWR4t3QMX6dkF6BT83OqT7nFnTnSkLPDlm8CHbjAo8jUaVikTC04XCa8UwzhMn5dffNnXBLaYh32hhe1+dSaiTvXNZgl5oY0QIDAQAB",
+  "background": {
+    "service_worker": "background.js"
   }
 }
